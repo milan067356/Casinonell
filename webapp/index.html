@@ -225,47 +225,76 @@
             gap: 14px;
         }
 
+        /* ================= БАГАТИЙ КОСМІЧНИЙ ВАЙБ КАРТОК ІГОР ================= */
         .game-card {
             position: relative;
             background: var(--card-bg);
-            border-radius: 24px;
-            padding: 14px 12px;
+            border-radius: 26px;
+            padding: 14px 13px;
             text-align: left;
-            border: 1px solid var(--border-color);
+            border: 1.5px solid var(--border-color);
             cursor: pointer;
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.14);
-            transition: transform 0.18s ease, box-shadow 0.2s ease;
+            box-shadow:
+                0 14px 30px rgba(0, 0, 0, 0.62),
+                inset 0 1px 1px rgba(255, 255, 255, 0.22),
+                inset 0 -16px 26px rgba(4, 8, 22, 0.65);
+            transition: transform 0.18s ease, box-shadow 0.22s ease, border-color 0.22s ease;
             overflow: hidden;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            height: 178px;
+            height: 186px;
             box-sizing: border-box;
+        }
+        .game-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(125deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.03) 36%, transparent 62%);
+            pointer-events: none;
+            z-index: 2;
+        }
+        .game-card:hover {
+            transform: translateY(-2px);
         }
         .game-card:active { transform: scale(0.96); }
 
         .game-card.crash-style {
             background:
-                radial-gradient(circle at 75% 24%, rgba(56, 189, 248, 0.42) 0%, transparent 46%),
-                radial-gradient(circle at 22% 18%, rgba(129, 140, 248, 0.34) 0%, transparent 52%),
-                linear-gradient(155deg, #17348f 0%, #0b1949 55%, #050b21 100%);
-            border: 1.5px solid rgba(56, 189, 248, 0.7);
+                radial-gradient(circle at 78% 22%, rgba(56, 189, 248, 0.52) 0%, transparent 48%),
+                radial-gradient(circle at 20% 20%, rgba(250, 204, 21, 0.28) 0%, transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(99, 102, 241, 0.35) 0%, transparent 55%),
+                linear-gradient(155deg, #16379c 0%, #0a184a 55%, #04091e 100%);
+            border: 1.5px solid rgba(56, 189, 248, 0.85);
+            box-shadow: 0 14px 30px rgba(14, 116, 144, 0.35), 0 0 22px rgba(56, 189, 248, 0.22), inset 0 1px 1px rgba(255,255,255,0.28);
         }
 
         .game-card.cases-style {
             background:
-                radial-gradient(circle at 50% 24%, rgba(232, 121, 249, 0.46) 0%, transparent 52%),
-                radial-gradient(circle at 22% 76%, rgba(56, 189, 248, 0.34) 0%, transparent 58%),
-                linear-gradient(155deg, #3b1775 0%, #16184a 55%, #070b21 100%);
-            border: 1.5px solid rgba(217, 70, 239, 0.75);
+                radial-gradient(circle at 50% 24%, rgba(232, 121, 249, 0.54) 0%, transparent 54%),
+                radial-gradient(circle at 22% 76%, rgba(56, 189, 248, 0.38) 0%, transparent 58%),
+                linear-gradient(155deg, #431885 0%, #171852 55%, #060a20 100%);
+            border: 1.5px solid rgba(217, 70, 239, 0.85);
+            box-shadow: 0 14px 30px rgba(126, 34, 206, 0.36), 0 0 22px rgba(217, 70, 239, 0.22), inset 0 1px 1px rgba(255,255,255,0.28);
         }
 
         .game-card.squirrel-style {
             background:
-                radial-gradient(circle at 76% 22%, rgba(250, 204, 21, 0.38) 0%, transparent 44%),
-                radial-gradient(circle at 25% 74%, rgba(129, 140, 248, 0.50) 0%, transparent 56%),
-                linear-gradient(155deg, #1e1b6b 0%, #0c1038 55%, #040617 100%);
-            border: 1.5px solid rgba(165, 180, 252, 0.8);
+                radial-gradient(circle at 78% 20%, rgba(250, 204, 21, 0.48) 0%, transparent 46%),
+                radial-gradient(circle at 22% 74%, rgba(129, 140, 248, 0.58) 0%, transparent 58%),
+                linear-gradient(155deg, #251f82 0%, #0e1242 55%, #040618 100%);
+            border: 1.5px solid rgba(250, 204, 21, 0.85);
+            box-shadow: 0 14px 30px rgba(79, 70, 229, 0.38), 0 0 22px rgba(250, 204, 21, 0.22), inset 0 1px 1px rgba(255,255,255,0.28);
+        }
+
+        .game-card.coinflip-style {
+            background:
+                radial-gradient(circle at 76% 24%, rgba(250, 204, 21, 0.55) 0%, transparent 48%),
+                radial-gradient(circle at 20% 24%, rgba(249, 115, 22, 0.36) 0%, transparent 50%),
+                radial-gradient(circle at 50% 85%, rgba(139, 92, 246, 0.34) 0%, transparent 56%),
+                linear-gradient(155deg, #3a2378 0%, #161547 55%, #06081c 100%);
+            border: 1.5px solid rgba(250, 204, 21, 0.88);
+            box-shadow: 0 14px 30px rgba(180, 83, 9, 0.34), 0 0 22px rgba(250, 204, 21, 0.24), inset 0 1px 1px rgba(255,255,255,0.28);
         }
 
         .crash-art-wrap {
@@ -274,28 +303,52 @@
             width: 100%;
             height: 100%;
             pointer-events: none;
+            z-index: 1;
         }
 
         .cases-chest-card-art {
             position: relative;
             z-index: 2;
             width: 138px;
-            height: 114px;
-            margin: 0 auto;
+            height: 116px;
+            margin: 2px auto 0 auto;
             pointer-events: none;
-            filter: drop-shadow(0 8px 18px rgba(168, 85, 247, 0.55));
+            filter: drop-shadow(0 10px 20px rgba(168, 85, 247, 0.65));
+        }
+
+        .game-card-footer {
+            position: relative;
+            z-index: 3;
+            margin-top: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .game-card-tag {
+            display: inline-block;
+            align-self: flex-start;
+            font-family: 'Outfit', sans-serif;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid rgba(250, 204, 21, 0.45);
+            color: #fef08a;
         }
 
         .game-title-text {
             position: relative;
-            z-index: 2;
-            font-size: 20px;
+            z-index: 3;
+            font-size: 19px;
             font-weight: 900;
             color: #ffffff;
             font-family: 'Outfit', sans-serif;
-            margin-top: auto;
             letter-spacing: 0.3px;
-            text-shadow: 0 2px 12px rgba(0,0,0,0.85);
+            text-shadow: 0 2px 12px rgba(0,0,0,0.92);
         }
 
         .crash-screen { text-align: center; }
@@ -528,6 +581,199 @@
         }
         .btn-secondary:hover { border-color: rgba(125, 211, 252, 0.55); }
         .btn-secondary:active { transform: scale(0.98); opacity: 0.88; }
+
+        /* ================= ОРЁЛ И РЕШКА ================= */
+        .cf-top-hud {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .cf-timer-badge {
+            font-family: 'Outfit', sans-serif;
+            font-size: 14px;
+            font-weight: 900;
+            color: #fef08a;
+            background: rgba(15, 23, 42, 0.88);
+            border: 1px solid rgba(250, 204, 21, 0.45);
+            padding: 6px 13px;
+            border-radius: 999px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+        }
+        .cf-stage-card {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1.5px solid rgba(250, 204, 21, 0.62);
+            background:
+                radial-gradient(circle at 50% 25%, rgba(129, 140, 248, 0.28), transparent 55%),
+                linear-gradient(180deg, #070b1e 0%, #11183b 72%, #1e130c 100%);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), 0 0 24px rgba(250, 204, 21, 0.18);
+        }
+        .cf-pools-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            padding: 10px 10px 6px 10px;
+            background: rgba(7, 11, 26, 0.72);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+        }
+        .cf-pool-pill {
+            background: rgba(20, 28, 56, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            border-radius: 14px;
+            padding: 6px 4px;
+            text-align: center;
+            transition: all 0.22s ease;
+        }
+        .cf-pool-pill.winner {
+            border-color: #facc15;
+            background: linear-gradient(145deg, rgba(250, 204, 21, 0.28), rgba(180, 83, 9, 0.32));
+            box-shadow: 0 0 16px rgba(250, 204, 21, 0.35);
+        }
+        .cf-pool-amt {
+            font-family: 'Outfit', sans-serif;
+            font-size: 13px;
+            font-weight: 900;
+            color: #fef08a;
+        }
+        .cf-pool-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            color: #cbd5e1;
+        }
+        #coinflipCanvas {
+            display: block;
+            width: 100%;
+            height: 244px;
+        }
+        .cf-status-bar {
+            text-align: center;
+            padding: 9px 12px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 14px;
+            font-weight: 900;
+            background: linear-gradient(90deg, #0d122e, #24194a, #0d122e);
+            border-top: 1px solid rgba(250, 204, 21, 0.28);
+            color: #fef9c3;
+        }
+        .cf-status-bar.win {
+            background: rgba(6, 78, 59, 0.94);
+            color: #a7f3d0;
+        }
+        .cf-status-bar.lose {
+            background: rgba(127, 29, 29, 0.92);
+            color: #fecaca;
+        }
+        .cf-controls-box {
+            background: linear-gradient(160deg, #131c3b, #0a1024);
+            border-radius: 22px;
+            padding: 12px;
+            margin-top: 10px;
+            border: 1px solid rgba(129, 140, 248, 0.32);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+        }
+        .cf-bet-stepper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #1a2346;
+            border-radius: 999px;
+            padding: 5px 8px;
+            border: 1px solid rgba(250, 204, 21, 0.38);
+            margin-bottom: 10px;
+        }
+        .cf-step-circle {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: linear-gradient(145deg, #2d3c78, #192247);
+            color: #ffffff;
+            font-family: 'Outfit', sans-serif;
+            font-size: 18px;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .cf-step-circle:active { transform: scale(0.92); }
+        .cf-bet-field-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            flex: 1;
+        }
+        .cf-bet-input {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            padding: 4px;
+            font-size: 18px;
+            font-weight: 900;
+            color: #ffffff;
+            width: 110px;
+            text-align: center;
+        }
+        .cf-three-btns {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        .cf-choice-btn {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            padding: 11px 6px;
+            border: 1.5px solid rgba(255, 255, 255, 0.26);
+            cursor: pointer;
+            text-align: center;
+            font-family: 'Outfit', sans-serif;
+            transition: transform 0.14s ease, box-shadow 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+        }
+        .cf-choice-btn:active { transform: scale(0.96); }
+        .cf-choice-btn.eagle {
+            background: linear-gradient(145deg, #0ea5e9, #1d4ed8);
+            box-shadow: 0 6px 18px rgba(14, 165, 233, 0.38), inset 0 1px 0 rgba(255,255,255,0.35);
+            color: #ffffff;
+        }
+        .cf-choice-btn.edge {
+            background: linear-gradient(145deg, #f59e0b, #b45309);
+            border-color: rgba(254, 240, 138, 0.72);
+            box-shadow: 0 6px 18px rgba(245, 158, 11, 0.42), inset 0 1px 0 rgba(255,255,255,0.4);
+            color: #ffffff;
+        }
+        .cf-choice-btn.tails {
+            background: linear-gradient(145deg, #8b5cf6, #5b21b6);
+            box-shadow: 0 6px 18px rgba(139, 92, 246, 0.38), inset 0 1px 0 rgba(255,255,255,0.35);
+            color: #ffffff;
+        }
+        .cf-choice-btn.selected {
+            border-color: #00ffcc;
+            box-shadow: 0 0 22px rgba(0, 255, 204, 0.55);
+            transform: translateY(-1px);
+        }
+        .cf-choice-btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+        .cf-choice-amt {
+            font-size: 13px;
+            font-weight: 900;
+            color: #fef08a;
+            display: block;
+            margin-bottom: 2px;
+        }
+        .cf-choice-label {
+            font-size: 12px;
+            font-weight: 800;
+            color: #ffffff;
+            display: block;
+        }
 
         /* ================= КОСМО-БІЛОЧКА ================= */
         .sq-top-bar {
@@ -990,28 +1236,58 @@
     <div id="screen-games" class="screen active">
         <div class="main-title">ГЛАВНАЯ</div>
         <div class="games-grid">
+            <!-- КАРТКА 1: КРАШ (ЧІТКА 3D-МОДЕЛЬ РАКЕТИ, ПЛАНЕТИ ТА ОРБІТИ) -->
             <div class="game-card crash-style" onclick="switchScreen('crash')">
-                <svg class="crash-art-wrap" viewBox="0 0 180 180">
-                    <circle cx="20" cy="20" r="1.5" fill="#ffffff" opacity="0.85"/>
-                    <circle cx="54" cy="16" r="2" fill="#e0f2fe" opacity="0.9"/>
-                    <circle cx="132" cy="22" r="2.3" fill="#7dd3fc"/>
-                    <circle cx="158" cy="36" r="1.6" fill="#ffffff" opacity="0.85"/>
-                    <circle cx="24" cy="96" r="1.7" fill="#fef08a" opacity="0.8"/>
-                    <circle cx="154" cy="110" r="2" fill="#ffffff" opacity="0.85"/>
-                    <circle cx="64" cy="54" r="21" fill="#facc15" opacity="0.92"/>
-                    <path d="M64 39 L74 46 L69 61 L64 65 L59 61 L54 46 Z" fill="none" stroke="#92400e" stroke-width="2.2"/>
-                    <g transform="translate(110, 86) rotate(-35)">
-                        <path d="M0 -34 C16 -14 17 8 12 22 L-12 22 C-17 8 -16 -14 0 -34 Z" fill="#e2e8f0" stroke="#93c5fd" stroke-width="1.5"/>
-                        <path d="M0 -34 C8 -24 11 -17 12 -11 L-12 -11 C-11 -17 -8 -24 0 -34 Z" fill="#ef4444"/>
-                        <circle cx="0" cy="-2" r="8" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>
-                        <path d="M-12 12 L-24 25 L-9 21 Z" fill="#38bdf8"/>
-                        <path d="M12 12 L24 25 L9 21 Z" fill="#38bdf8"/>
-                        <path d="M-8 22 Q0 42 8 22 Z" fill="#f97316"/>
+                <svg class="crash-art-wrap" viewBox="0 0 190 190">
+                    <defs>
+                        <radialGradient id="crashPlanetG" cx="35%" cy="35%" r="65%">
+                            <stop offset="0%" stop-color="#fef08a"/>
+                            <stop offset="55%" stop-color="#f59e0b"/>
+                            <stop offset="100%" stop-color="#78350f"/>
+                        </radialGradient>
+                        <linearGradient id="crashRocketBodyG" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#94a3b8"/>
+                            <stop offset="40%" stop-color="#ffffff"/>
+                            <stop offset="100%" stop-color="#475569"/>
+                        </linearGradient>
+                        <linearGradient id="crashFlameG" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="35%" stop-color="#facc15"/>
+                            <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Зірки та сяйво -->
+                    <circle cx="20" cy="20" r="1.6" fill="#ffffff" opacity="0.9"/>
+                    <circle cx="52" cy="14" r="2.2" fill="#7dd3fc"/>
+                    <circle cx="136" cy="20" r="2.4" fill="#fef08a"/>
+                    <circle cx="168" cy="38" r="1.7" fill="#ffffff" opacity="0.85"/>
+                    <circle cx="22" cy="98" r="1.8" fill="#bae6fd" opacity="0.85"/>
+                    <circle cx="164" cy="112" r="2" fill="#ffffff" opacity="0.85"/>
+                    <!-- Планета Сатурн із кільцями -->
+                    <circle cx="56" cy="52" r="20" fill="url(#crashPlanetG)"/>
+                    <ellipse cx="56" cy="52" rx="34" ry="8" fill="none" stroke="#fde047" stroke-width="2.4" transform="rotate(-22 56 52)" opacity="0.85"/>
+                    <!-- Слід ракети -->
+                    <path d="M24 132 Q76 118 118 78" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" opacity="0.75"/>
+                    <!-- Деталізована ракета -->
+                    <g transform="translate(120, 74) rotate(-38)">
+                        <path d="M-8 24 Q0 48 8 24 Z" fill="url(#crashFlameG)"/>
+                        <path d="M-13 11 L-27 26 L-10 21 Z" fill="#2563eb" stroke="#93c5fd" stroke-width="1"/>
+                        <path d="M13 11 L27 26 L10 21 Z" fill="#2563eb" stroke="#93c5fd" stroke-width="1"/>
+                        <path d="M0 -38 C17 -16 18 8 13 23 L-13 23 C-18 8 -17 -16 0 -38 Z" fill="url(#crashRocketBodyG)" stroke="#bae6fd" stroke-width="1.3"/>
+                        <path d="M0 -38 C8 -26 11 -18 13 -12 L-13 -12 C-11 -18 -8 -26 0 -38 Z" fill="#ef4444"/>
+                        <rect x="-13" y="-13" width="26" height="3" fill="#facc15"/>
+                        <circle cx="0" cy="-1" r="8.5" fill="#0f172a" stroke="#facc15" stroke-width="2"/>
+                        <circle cx="0" cy="-1" r="6" fill="#38bdf8"/>
+                        <circle cx="-2" cy="-3" r="2" fill="#ffffff"/>
                     </g>
                 </svg>
-                <div class="game-title-text">Краш</div>
+                <div class="game-card-footer">
+                    <span class="game-card-tag">🚀 X100+</span>
+                    <div class="game-title-text">Краш</div>
+                </div>
             </div>
 
+            <!-- КАРТКА 2: КЕЙСИ -->
             <div class="game-card cases-style" style="align-items: center;" onclick="switchScreen('cases-list')">
                 <svg class="crash-art-wrap" viewBox="0 0 180 180">
                     <circle cx="22" cy="24" r="1.6" fill="#ffffff" opacity="0.9"/>
@@ -1022,30 +1298,169 @@
                     <circle cx="162" cy="96" r="2" fill="#e879f9" opacity="0.9"/>
                 </svg>
                 <div class="cases-chest-card-art" id="mainCaseCardArt"></div>
-                <div class="game-title-text" style="width: auto;">Кейсы</div>
+                <div class="game-card-footer" style="align-items: center;">
+                    <span class="game-card-tag">🎁 FREE NFT</span>
+                    <div class="game-title-text">Кейсы</div>
+                </div>
             </div>
 
+            <!-- КАРТКА 3: БЕЛОЧКА (КОСМІЧНА БІЛОЧКА У СКАФАНДРІ З ЗОЛОТОЮ ЗІРКОЮ) -->
             <div class="game-card squirrel-style" onclick="switchScreen('squirrel')">
-                <svg class="crash-art-wrap" viewBox="0 0 180 180">
-                    <circle cx="24" cy="22" r="1.7" fill="#ffffff" opacity="0.95"/>
+                <svg class="crash-art-wrap" viewBox="0 0 190 190">
+                    <defs>
+                        <radialGradient id="sqFurG" cx="35%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#fdba74"/>
+                            <stop offset="55%" stop-color="#f97316"/>
+                            <stop offset="100%" stop-color="#9a3412"/>
+                        </radialGradient>
+                        <radialGradient id="sqGoldStarG" cx="35%" cy="35%" r="65%">
+                            <stop offset="0%" stop-color="#fef9c3"/>
+                            <stop offset="60%" stop-color="#facc15"/>
+                            <stop offset="100%" stop-color="#b45309"/>
+                        </radialGradient>
+                    </defs>
+                    <circle cx="22" cy="22" r="1.7" fill="#ffffff" opacity="0.95"/>
                     <circle cx="58" cy="15" r="2.3" fill="#fde047" opacity="0.95"/>
-                    <circle cx="136" cy="20" r="2.5" fill="#a5b4fc"/>
-                    <circle cx="156" cy="46" r="1.6" fill="#ffffff" opacity="0.85"/>
-                    <circle cx="20" cy="78" r="1.8" fill="#bae6fd" opacity="0.85"/>
-                    <circle cx="148" cy="84" r="2" fill="#fef08a" opacity="0.9"/>
-                    <g transform="translate(94, 72)">
-                        <path d="M-12 20 C-36 16, -40 -20, -16 -26 C-2 -29, 2 -13, -8 -4 C-16 3, -8 13, -4 18 Z" fill="#f97316" stroke="#fed7aa" stroke-width="1.5"/>
-                        <ellipse cx="4" cy="12" rx="14" ry="18" fill="#ea580c" stroke="#fed7aa" stroke-width="1.4"/>
-                        <circle cx="9" cy="-7" r="12.5" fill="#f97316" stroke="#fed7aa" stroke-width="1.4"/>
-                        <circle cx="13" cy="-9" r="3" fill="#0f172a"/>
-                        <circle cx="21" cy="10" r="8" fill="#facc15" stroke="#fef9c3" stroke-width="1.5"/>
+                    <circle cx="144" cy="20" r="2.5" fill="#a5b4fc"/>
+                    <circle cx="166" cy="46" r="1.6" fill="#ffffff" opacity="0.85"/>
+                    <circle cx="20" cy="82" r="1.8" fill="#bae6fd" opacity="0.85"/>
+                    <!-- Космічна орбіта -->
+                    <ellipse cx="98" cy="76" rx="64" ry="20" fill="none" stroke="rgba(165, 180, 252, 0.35)" stroke-width="1.6" transform="rotate(-14 98 76)"/>
+                    <!-- Деталізована космо-білочка -->
+                    <g transform="translate(96, 72)">
+                        <!-- Пухнастий хвіст -->
+                        <path d="M-12 22 C-42 18, -46 -26, -16 -32 C0 -35, 4 -15, -8 -4 C-18 4, -8 14, -4 20 Z" fill="url(#sqFurG)" stroke="#fed7aa" stroke-width="1.5"/>
+                        <!-- Тіло -->
+                        <ellipse cx="5" cy="13" rx="15" ry="19" fill="url(#sqFurG)" stroke="#fed7aa" stroke-width="1.3"/>
+                        <ellipse cx="10" cy="15" rx="8" ry="12" fill="#ffedd5"/>
+                        <!-- Вушка -->
+                        <polygon points="1,-22 -3,-34 7,-25" fill="#ea580c" stroke="#fed7aa" stroke-width="1.1"/>
+                        <polygon points="11,-22 15,-34 20,-24" fill="#ea580c" stroke="#fed7aa" stroke-width="1.1"/>
+                        <!-- Голова -->
+                        <circle cx="10" cy="-9" r="14" fill="url(#sqFurG)" stroke="#fed7aa" stroke-width="1.4"/>
+                        <!-- Скляний шолом астронавта -->
+                        <circle cx="10" cy="-9" r="19" fill="rgba(56, 189, 248, 0.14)" stroke="#7dd3fc" stroke-width="1.8"/>
+                        <path d="M-2 -18 A 14 14 0 0 1 14 -22" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
+                        <!-- Око та носик -->
+                        <circle cx="15" cy="-11" r="3.2" fill="#0f172a"/>
+                        <circle cx="16" cy="-12" r="1.1" fill="#ffffff"/>
+                        <circle cx="22.5" cy="-8" r="2" fill="#451a03"/>
+                        <!-- Золота зірка в лапках -->
+                        <circle cx="25" cy="11" r="10.5" fill="url(#sqGoldStarG)" stroke="#fef9c3" stroke-width="1.5"/>
+                        <text x="25" y="15" text-anchor="middle" font-size="11">⭐</text>
                     </g>
                 </svg>
-                <div class="game-title-text">Белочка</div>
+                <div class="game-card-footer">
+                    <span class="game-card-tag">🌌 ДО ×1600</span>
+                    <div class="game-title-text">Белочка</div>
+                </div>
+            </div>
+
+            <!-- КАРТКА 4: ОРЁЛ И РЕШКА (БІЛКА В КОСТЮМІ + ЗОЛОТА МОНЕТА allDep) -->
+            <div class="game-card coinflip-style" onclick="switchScreen('coinflip')">
+                <svg class="crash-art-wrap" viewBox="0 0 190 190">
+                    <defs>
+                        <radialGradient id="cfCoinGoldG" cx="35%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#fef9c3"/>
+                            <stop offset="50%" stop-color="#facc15"/>
+                            <stop offset="100%" stop-color="#b45309"/>
+                        </radialGradient>
+                    </defs>
+                    <circle cx="24" cy="20" r="1.8" fill="#ffffff" opacity="0.9"/>
+                    <circle cx="66" cy="16" r="2.2" fill="#fef08a"/>
+                    <circle cx="158" cy="24" r="2" fill="#a5b4fc"/>
+                    <!-- Золота монета allDep у повітрі -->
+                    <g transform="translate(142, 46)">
+                        <circle cx="0" cy="0" r="21" fill="url(#cfCoinGoldG)" stroke="#fef9c3" stroke-width="2"/>
+                        <circle cx="0" cy="0" r="16.5" fill="none" stroke="#92400e" stroke-width="1.2" stroke-dasharray="3 2"/>
+                        <text x="0" y="3.5" text-anchor="middle" fill="#78350f" font-size="8.5" font-weight="900" font-family="Outfit, sans-serif">allDep</text>
+                    </g>
+                    <!-- Білка-круп'є в смокінгу -->
+                    <g transform="translate(82, 74)">
+                        <path d="M-12 20 C-36 16, -38 -18, -14 -24 C-2 -26, 2 -12, -7 -3 C-14 4, -7 12, -4 18 Z" fill="#ea580c" stroke="#fed7aa" stroke-width="1.3"/>
+                        <!-- Піджак смокінга -->
+                        <path d="M-14 34 L-11 4 L21 4 L24 34 Z" fill="#0f172a" stroke="#64748b" stroke-width="1.2"/>
+                        <!-- Біла сорочка і метелик -->
+                        <polygon points="5,4 -1,22 11,22" fill="#ffffff"/>
+                        <polygon points="5,7 0,4 0,10" fill="#ef4444"/>
+                        <polygon points="5,7 10,4 10,10" fill="#ef4444"/>
+                        <!-- Голова білки -->
+                        <polygon points="-2,-20 -5,-31 3,-23" fill="#ea580c"/>
+                        <polygon points="8,-20 12,-31 16,-22" fill="#ea580c"/>
+                        <circle cx="6" cy="-9" r="13" fill="#f97316" stroke="#fed7aa" stroke-width="1.3"/>
+                        <circle cx="11" cy="-11" r="2.8" fill="#0f172a"/>
+                        <circle cx="11.8" cy="-11.8" r="1" fill="#ffffff"/>
+                        <circle cx="17.5" cy="-8" r="1.8" fill="#451a03"/>
+                    </g>
+                </svg>
+                <div class="game-card-footer">
+                    <span class="game-card-tag">🪙 2X / 5X</span>
+                    <div class="game-title-text">Орёл и Решка</div>
+                </div>
             </div>
         </div>
     </div>
 
+    <!-- ================= ЕКРАН ГРИ: ОРЁЛ И РЕШКА ================= -->
+    <div id="screen-coinflip" class="screen">
+        <div class="cf-top-hud">
+            <button class="star-bg-btn sq-nav-btn" onclick="switchScreen('games')">← Назад в меню ⭐</button>
+            <div class="cf-timer-badge" id="cfTimerBadge">Старт через 6с 🪙</div>
+        </div>
+
+        <div class="cf-stage-card">
+            <div class="cf-pools-bar">
+                <div class="cf-pool-pill" id="cfPool-eagle">
+                    <div class="cf-pool-amt" id="cfPoolAmt-eagle">0 ⭐</div>
+                    <div class="cf-pool-name">Орёл · 2x</div>
+                </div>
+                <div class="cf-pool-pill" id="cfPool-edge">
+                    <div class="cf-pool-amt" id="cfPoolAmt-edge">0 ⭐</div>
+                    <div class="cf-pool-name">Ребро · 5x</div>
+                </div>
+                <div class="cf-pool-pill" id="cfPool-tails">
+                    <div class="cf-pool-amt" id="cfPoolAmt-tails">0 ⭐</div>
+                    <div class="cf-pool-name">Решка · 2x</div>
+                </div>
+            </div>
+
+            <canvas id="coinflipCanvas"></canvas>
+
+            <div class="cf-status-bar" id="cfStatusBar">🪙 Выберите сторону: Орёл (2x), Ребро (5x) или Решка (2x)</div>
+        </div>
+
+        <div class="cf-controls-box">
+            <div class="cf-bet-stepper">
+                <button class="cf-step-circle" onclick="adjustCfBet(-50)">−</button>
+                <div class="cf-bet-field-wrap">
+                    <span style="font-size:16px;">⭐</span>
+                    <input type="text" inputmode="numeric" id="cfBetInput" class="cf-bet-input" value="100">
+                </div>
+                <button class="cf-step-circle" onclick="adjustCfBet(50)">+</button>
+            </div>
+
+            <div class="cf-three-btns">
+                <button class="cf-choice-btn eagle" id="cfBtn-eagle" onclick="placeCoinflipBet('eagle')">
+                    <span class="cf-choice-amt" id="cfBtnAmt-eagle">100 ⭐</span>
+                    <span class="cf-choice-label">Орёл · 2x</span>
+                </button>
+                <button class="cf-choice-btn edge" id="cfBtn-edge" onclick="placeCoinflipBet('edge')">
+                    <span class="cf-choice-amt" id="cfBtnAmt-edge">100 ⭐</span>
+                    <span class="cf-choice-label">Ребро · 5x</span>
+                </button>
+                <button class="cf-choice-btn tails" id="cfBtn-tails" onclick="placeCoinflipBet('tails')">
+                    <span class="cf-choice-amt" id="cfBtnAmt-tails">100 ⭐</span>
+                    <span class="cf-choice-label">Решка · 2x</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="bets-list" id="cfPlayersList">
+            <div class="bet-item"><span>Игроки раунда</span> <span>0</span></div>
+        </div>
+    </div>
+
+    <!-- ================= ЕКРАН ГРИ: КОСМО-БЕЛОЧКА ================= -->
     <div id="screen-squirrel" class="screen">
         <div class="sq-top-bar">
             <button class="star-bg-btn sq-nav-btn" onclick="switchScreen('games')">← Назад в меню ⭐</button>
@@ -1271,7 +1686,7 @@
 
             const wakeupSteps = [
                 "⚡ Бот просыпается... запускаем турбины ⭐",
-                "🌌 Загружаем космо-трассу и 3D-ракету ⭐",
+                "🌌 Загружаем космо-трассу, монетку allDep и 3D-ракету ⭐",
                 "🎁 Готовим кейсы и комнату игроков ⭐"
             ];
             let wakeIdx = 0;
@@ -1296,9 +1711,9 @@
 
             const userId = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id)
                 ? tg.initDataUnsafe.user.id
-                : 'user_v11_default';
-            const balanceKey = 'allDep_balance_v11_' + userId;
-            const inventoryKey = 'allDep_inventory_v11_' + userId;
+                : 'user_v12_default';
+            const balanceKey = 'allDep_balance_v12_' + userId;
+            const inventoryKey = 'allDep_inventory_v12_' + userId;
 
             function safeGetStorage(key) {
                 try { return localStorage.getItem(key); } catch (e) { return null; }
@@ -1369,30 +1784,30 @@
                 return `
                 <svg viewBox="0 0 240 200" style="width:100%;height:100%;display:block;">
                     <defs>
-                        <radialGradient id="chestGlowV11" cx="50%" cy="46%" r="54%">
+                        <radialGradient id="chestGlowV12" cx="50%" cy="46%" r="54%">
                             <stop offset="0%" stop-color="#ffffff"/>
                             <stop offset="28%" stop-color="#fae8ff"/>
                             <stop offset="68%" stop-color="#c026d3" stop-opacity="0.52"/>
                             <stop offset="100%" stop-color="#7e22ce" stop-opacity="0"/>
                         </radialGradient>
-                        <linearGradient id="chestGoldV11" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <linearGradient id="chestGoldV12" x1="0%" y1="0%" x2="100%" y2="100%">
                             <stop offset="0%" stop-color="#fef08a"/>
                             <stop offset="50%" stop-color="#f59e0b"/>
                             <stop offset="100%" stop-color="#b45309"/>
                         </linearGradient>
-                        <linearGradient id="chestPurpleV11" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <linearGradient id="chestPurpleV12" x1="0%" y1="0%" x2="0%" y2="100%">
                             <stop offset="0%" stop-color="#9333ea"/>
                             <stop offset="55%" stop-color="#4f46e5"/>
                             <stop offset="100%" stop-color="#1e1b4b"/>
                         </linearGradient>
                     </defs>
-                    <circle cx="120" cy="90" r="80" fill="url(#chestGlowV11)"/>
+                    <circle cx="120" cy="90" r="80" fill="url(#chestGlowV12)"/>
                     <path d="M44 76 C42 32, 198 32, 196 76 L180 90 L60 90 Z" fill="#311042" stroke="#facc15" stroke-width="2.5"/>
-                    <path d="M52 74 C52 40, 188 40, 188 74 L174 84 L66 84 Z" fill="url(#chestPurpleV11)"/>
-                    <rect x="40" y="88" width="160" height="80" rx="18" fill="url(#chestPurpleV11)" stroke="#facc15" stroke-width="2.5"/>
-                    <rect x="40" y="88" width="22" height="80" rx="10" fill="url(#chestGoldV11)"/>
-                    <rect x="178" y="88" width="22" height="80" rx="10" fill="url(#chestGoldV11)"/>
-                    <rect x="36" y="146" width="168" height="22" rx="10" fill="url(#chestGoldV11)"/>
+                    <path d="M52 74 C52 40, 188 40, 188 74 L174 84 L66 84 Z" fill="url(#chestPurpleV12)"/>
+                    <rect x="40" y="88" width="160" height="80" rx="18" fill="url(#chestPurpleV12)" stroke="#facc15" stroke-width="2.5"/>
+                    <rect x="40" y="88" width="22" height="80" rx="10" fill="url(#chestGoldV12)"/>
+                    <rect x="178" y="88" width="22" height="80" rx="10" fill="url(#chestGoldV12)"/>
+                    <rect x="36" y="146" width="168" height="22" rx="10" fill="url(#chestGoldV12)"/>
                     <rect x="95" y="104" width="50" height="42" rx="10" fill="#1e1b4b" stroke="#fef08a" stroke-width="2.4"/>
                     <text x="120" y="131" text-anchor="middle" font-size="22">⭐</text>
                 </svg>`;
@@ -1516,6 +1931,7 @@
                 }
                 if (screenName === 'crash') resizeCrashCanvas();
                 if (screenName === 'squirrel') resizeSquirrelRoadCanvas();
+                if (screenName === 'coinflip') resizeCoinflipCanvas();
             };
 
             window.showTopUpModal = function() {
@@ -1651,7 +2067,15 @@
                 document.getElementById('nftModal').style.display = 'none';
             };
 
-            /* ================= 3D КРАШ (ПЛАВНИЙ ПОЛІТ БЕЗ ЗАВИСАННЯ) ================= */
+            function renderBotAvatar(b) {
+                if (b.noAvatar || !b.avatar) {
+                    const ch = String(b.name || '?').trim().charAt(0).toUpperCase();
+                    return `<span class="bet-no-avatar" style="background:${b.bg};">${ch}</span>`;
+                }
+                return `<img src="${b.avatar}" alt="">`;
+            }
+
+            /* ================= 3D КРАШ (ПОВІЛЬНІШИЙ ЗЛІТ НА ПОЧАТКУ) ================= */
             window.addBet = function(val) {
                 const input = document.getElementById('betInput');
                 const current = parseAmountInput(input.value);
@@ -1718,7 +2142,7 @@
                 ctx.translate(x + bobX, y + bobY);
                 ctx.rotate(tiltAngle);
 
-                const rollAngle = isFlying ? (time * 0.0042) : (time * 0.0012);
+                const rollAngle = isFlying ? (time * 0.0040) : (time * 0.0012);
                 const cosR = Math.cos(rollAngle);
                 const sinR = Math.sin(rollAngle);
 
@@ -1869,7 +2293,7 @@
                 ctx.fillStyle = bgGrad;
                 ctx.fillRect(0, 0, w, h);
 
-                const speedMult = crashState === 'flying' ? 3.5 : 0.65;
+                const speedMult = crashState === 'flying' ? (1.2 + Math.min(3.2, (multiplier - 1) * 0.65)) : 0.6;
                 canvasStars.forEach(function(s) {
                     s.x -= s.speed * speedMult;
                     s.y += s.speed * speedMult * 0.42;
@@ -1902,8 +2326,9 @@
 
                     draw3DRocket(ctx, rx, ry, 0.55, time, false);
                 } else if (crashState === 'flying') {
+                    // Повільніший, плавний набір швидкості на початку польоту
                     const elapsedSec = Math.max(0, (performance.now() - flightStartTime) / 1000);
-                    multiplier = parseFloat((1 + elapsedSec * 0.46 + Math.pow(elapsedSec, 1.35) * 0.095).toFixed(2));
+                    multiplier = parseFloat((1 + elapsedSec * 0.21 + Math.pow(elapsedSec, 1.52) * 0.055).toFixed(2));
                     if (multiplier >= targetCrashPoint) {
                         multiplier = targetCrashPoint;
                     }
@@ -1913,16 +2338,15 @@
                         updateCashoutButtonText();
                     }
 
-                    // Плавний політ уздовж траєкторії до краш-точки без застрягання на одній висоті
                     const totalSpan = Math.max(0.4, targetCrashPoint - 1);
-                    const flightRatio = Math.min(1, Math.max(0.04, (multiplier - 1) / totalSpan));
-                    const easedProgress = 1 - Math.pow(1 - flightRatio, 1.35);
+                    const flightRatio = Math.min(1, Math.max(0.02, (multiplier - 1) / totalSpan));
+                    const easedProgress = Math.pow(flightRatio, 0.92);
                     updateAxisLabelsForMultiplier(multiplier);
 
                     const usableW = Math.max(120, w - 122);
                     const usableH = Math.max(92, h - 84);
                     const endX = startX + easedProgress * usableW;
-                    const endY = startY - Math.pow(easedProgress, 0.85) * usableH;
+                    const endY = startY - Math.pow(easedProgress, 0.88) * usableH;
                     const ctrlX = startX + (endX - startX) * 0.52;
                     const ctrlY = startY - (startY - endY) * 0.14;
 
@@ -1943,8 +2367,8 @@
                         exhaustParticles.push({
                             x: endX - Math.sin(angle) * 22,
                             y: endY + Math.cos(angle) * 22,
-                            vx: -Math.sin(angle) * 2.4 + (Math.random() - 0.5),
-                            vy: Math.cos(angle) * 2.4 + (Math.random() - 0.5),
+                            vx: -Math.sin(angle) * 2.2 + (Math.random() - 0.5),
+                            vy: Math.cos(angle) * 2.2 + (Math.random() - 0.5),
                             life: 1,
                             size: Math.random() * 3 + 1.5,
                             color: Math.random() < 0.5 ? '#facc15' : '#38bdf8'
@@ -2142,14 +2566,6 @@
                 }, 1000);
             }
 
-            function renderBotAvatar(b) {
-                if (b.noAvatar || !b.avatar) {
-                    const ch = String(b.name || '?').trim().charAt(0).toUpperCase();
-                    return `<span class="bet-no-avatar" style="background:${b.bg};">${ch}</span>`;
-                }
-                return `<img src="${b.avatar}" alt="">`;
-            }
-
             function renderBetsList() {
                 let list = document.getElementById('betsList');
                 let html = '';
@@ -2276,7 +2692,561 @@
                 setTimeout(runWaitingPhase, 3400);
             }
 
-            /* ================= КОСМО-БІЛОЧКА (ТЯЖЁЛЫЙ/НЕВОЗМОЖНЫЙ МЯГЧЕ + РЕЗКИЕ МАШИНЫ) ================= */
+            /* ================= ОРЁЛ И РЕШКА (БІЛКА В КОСТЮМІ + МОНЕТА allDep) ================= */
+            const cfCanvas = document.getElementById('coinflipCanvas');
+            const cfCtx = cfCanvas.getContext('2d');
+
+            let cfPhase = 'waiting'; // waiting | flipping | result
+            let cfCountdown = 6;
+            let cfTimerInt = null;
+            let cfBotInt = null;
+            let cfFlipStart = 0;
+            let cfResultSide = 'eagle'; // eagle (2x) | tails (2x) | edge (5x)
+            let cfUserBet = null; // { side, amount }
+            let cfBots = [];
+            let cfStars = [];
+
+            function initCfStars() {
+                cfStars = [];
+                for (let i = 0; i < 48; i++) {
+                    cfStars.push({
+                        x: Math.random() * 440,
+                        y: Math.random() * 244,
+                        r: Math.random() * 1.8 + 0.5,
+                        phase: Math.random() * Math.PI * 2,
+                        color: i % 3 === 0 ? '#fef08a' : '#a5b4fc'
+                    });
+                }
+            }
+
+            function resizeCoinflipCanvas() {
+                const card = document.querySelector('.cf-stage-card');
+                if (!card || !card.offsetWidth) return;
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                cfCanvas.width = card.offsetWidth * dpr;
+                cfCanvas.height = 244 * dpr;
+                cfCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            function syncCfButtonAmounts() {
+                const amt = Math.max(1, parseAmountInput(document.getElementById('cfBetInput').value) || 100);
+                ['eagle', 'edge', 'tails'].forEach(function(side) {
+                    const el = document.getElementById('cfBtnAmt-' + side);
+                    if (el) el.innerText = formatStars(amt) + ' ⭐';
+                });
+            }
+
+            window.adjustCfBet = function(delta) {
+                const inp = document.getElementById('cfBetInput');
+                const cur = parseAmountInput(inp.value) || 100;
+                const next = Math.max(10, cur + delta);
+                inp.value = String(next);
+                syncCfButtonAmounts();
+            };
+
+            document.getElementById('cfBetInput').addEventListener('input', syncCfButtonAmounts);
+
+            function updateCfPoolsAndPlayersUI() {
+                const totals = { eagle: 0, edge: 0, tails: 0 };
+                if (cfUserBet) totals[cfUserBet.side] += cfUserBet.amount;
+                cfBots.forEach(function(b) { totals[b.side] += b.amount; });
+
+                ['eagle', 'edge', 'tails'].forEach(function(side) {
+                    const amtEl = document.getElementById('cfPoolAmt-' + side);
+                    if (amtEl) amtEl.innerText = formatStars(totals[side]) + ' ⭐';
+                });
+
+                const listEl = document.getElementById('cfPlayersList');
+                let html = '';
+                const sideLabels = {
+                    eagle: { text: 'Орёл · 2x', color: '#38bdf8' },
+                    edge: { text: 'Ребро · 5x', color: '#facc15' },
+                    tails: { text: 'Решка · 2x', color: '#c084fc' }
+                };
+
+                if (cfUserBet) {
+                    const sl = sideLabels[cfUserBet.side];
+                    html += `
+                        <div class="bet-item" style="color:var(--accent-color); font-weight:bold;">
+                            <div class="bet-user"><span>Вы <small style="color:${sl.color};">(${sl.text})</small></span></div>
+                            <span class="bet-amount">⭐ ${formatStars(cfUserBet.amount)}</span>
+                        </div>
+                    `;
+                }
+
+                cfBots.forEach(function(b) {
+                    const sl = sideLabels[b.side];
+                    html += `
+                        <div class="bet-item">
+                            <div class="bet-user">${renderBotAvatar(b)} <span>${b.name} <small style="color:${sl.color}; display:block; font-size:11px;">${sl.text}</small></span></div>
+                            <span class="bet-amount">⭐ ${formatStars(b.amount)}</span>
+                        </div>
+                    `;
+                });
+
+                listEl.innerHTML = html || `<div class="bet-item"><span>Игроки раунда</span> <span>0</span></div>`;
+            }
+
+            window.placeCoinflipBet = function(side) {
+                if (cfPhase !== 'waiting') {
+                    alert("Дождитесь следующего раунда!");
+                    return;
+                }
+                if (cfUserBet) {
+                    alert("Вы уже сделали ставку в этом раунде!");
+                    return;
+                }
+                const amount = parseAmountInput(document.getElementById('cfBetInput').value);
+                if (!amount || amount < 1) {
+                    alert("Введите сумму ставки от 1 звезды.");
+                    return;
+                }
+                if (balance < amount) {
+                    alert("Недостаточно звезд на балансе.");
+                    return;
+                }
+
+                balance -= amount;
+                updateBalanceUI();
+                cfUserBet = { side: side, amount: amount };
+
+                ['eagle', 'edge', 'tails'].forEach(function(s) {
+                    const btn = document.getElementById('cfBtn-' + s);
+                    if (!btn) return;
+                    btn.classList.toggle('selected', s === side);
+                    btn.disabled = true;
+                });
+
+                const names = { eagle: 'Орёл (2x)', edge: 'Ребро (5x)', tails: 'Решка (2x)' };
+                const statusBar = document.getElementById('cfStatusBar');
+                statusBar.className = 'cf-status-bar';
+                statusBar.innerText = `✅ Ставка ${formatStars(amount)} ⭐ на «${names[side]}» принята!`;
+                updateCfPoolsAndPlayersUI();
+            };
+
+            function spawnCfBotBet() {
+                if (cfPhase !== 'waiting' || cfBots.length >= 6) return;
+                const used = new Set(cfBots.map(function(b) { return b.name; }));
+                const pool = fakeUsers.filter(function(u) { return !used.has(u.name); });
+                if (pool.length === 0) return;
+                const bot = pool[Math.floor(Math.random() * pool.length)];
+                const r = Math.random();
+                const side = r < 0.45 ? 'eagle' : (r < 0.90 ? 'tails' : 'edge');
+                const amt = [25, 50, 100, 250, 500, 1000][Math.floor(Math.random() * 6)];
+                cfBots.unshift({
+                    name: bot.name,
+                    avatar: bot.avatar,
+                    noAvatar: Boolean(bot.noAvatar),
+                    bg: bot.bg,
+                    side: side,
+                    amount: amt
+                });
+                updateCfPoolsAndPlayersUI();
+            }
+
+            function startCoinflipWaiting() {
+                if (cfTimerInt) clearInterval(cfTimerInt);
+                if (cfBotInt) clearInterval(cfBotInt);
+
+                cfPhase = 'waiting';
+                cfCountdown = 6;
+                cfUserBet = null;
+                cfBots = [];
+
+                ['eagle', 'edge', 'tails'].forEach(function(s) {
+                    const btn = document.getElementById('cfBtn-' + s);
+                    const pool = document.getElementById('cfPool-' + s);
+                    if (btn) {
+                        btn.disabled = false;
+                        btn.classList.remove('selected');
+                    }
+                    if (pool) pool.classList.remove('winner');
+                });
+
+                const statusBar = document.getElementById('cfStatusBar');
+                statusBar.className = 'cf-status-bar';
+                statusBar.innerText = '🪙 Выберите сторону: Орёл (2x), Ребро (5x) или Решка (2x)';
+                document.getElementById('cfTimerBadge').innerText = `Старт через ${cfCountdown}с 🪙`;
+
+                spawnCfBotBet();
+                updateCfPoolsAndPlayersUI();
+
+                cfBotInt = setInterval(spawnCfBotBet, 1350);
+                cfTimerInt = setInterval(function() {
+                    cfCountdown--;
+                    if (cfCountdown > 0) {
+                        document.getElementById('cfTimerBadge').innerText = `Старт через ${cfCountdown}с 🪙`;
+                    } else {
+                        clearInterval(cfTimerInt);
+                        clearInterval(cfBotInt);
+                        launchCoinflipToss();
+                    }
+                }, 1000);
+            }
+
+            function launchCoinflipToss() {
+                cfPhase = 'flipping';
+                cfFlipStart = performance.now();
+
+                ['eagle', 'edge', 'tails'].forEach(function(s) {
+                    const btn = document.getElementById('cfBtn-' + s);
+                    if (btn) btn.disabled = true;
+                });
+
+                // Шансы: Орёл 47%, Решка 47%, Ребро 6% (выпадает редко, даёт 5x)
+                const roll = Math.random();
+                if (roll < 0.47) {
+                    cfResultSide = 'eagle';
+                } else if (roll < 0.94) {
+                    cfResultSide = 'tails';
+                } else {
+                    cfResultSide = 'edge';
+                }
+
+                document.getElementById('cfTimerBadge').innerText = 'Бросок монеты! 🪙';
+                const statusBar = document.getElementById('cfStatusBar');
+                statusBar.className = 'cf-status-bar';
+                statusBar.innerText = '🐿️ Белка подкидывает золотую монету allDep...';
+
+                setTimeout(finishCoinflipToss, 2300);
+            }
+
+            function finishCoinflipToss() {
+                cfPhase = 'result';
+                const multMap = { eagle: 2, tails: 2, edge: 5 };
+                const titleMap = { eagle: 'ОРЁЛ (2x)', tails: 'РЕШКА (2x)', edge: 'РЕБРО (5x)' };
+
+                const winPoolEl = document.getElementById('cfPool-' + cfResultSide);
+                if (winPoolEl) winPoolEl.classList.add('winner');
+
+                document.getElementById('cfTimerBadge').innerText = `Выпало: ${titleMap[cfResultSide]}`;
+                const statusBar = document.getElementById('cfStatusBar');
+
+                if (cfUserBet) {
+                    if (cfUserBet.side === cfResultSide) {
+                        const winAmt = cfUserBet.amount * multMap[cfResultSide];
+                        balance += winAmt;
+                        updateBalanceUI();
+                        statusBar.className = 'cf-status-bar win';
+                        statusBar.innerText = `🎉 Выпало ${titleMap[cfResultSide]}! Выигрыш +${formatStars(winAmt)} ⭐`;
+                    } else {
+                        statusBar.className = 'cf-status-bar lose';
+                        statusBar.innerText = `💥 Выпало ${titleMap[cfResultSide]}. Проигрыш -${formatStars(cfUserBet.amount)} ⭐`;
+                    }
+                } else {
+                    statusBar.className = 'cf-status-bar';
+                    statusBar.innerText = `🪙 Выпало: ${titleMap[cfResultSide]}! Готовим новый раунд...`;
+                }
+
+                setTimeout(startCoinflipWaiting, 3200);
+            }
+
+            function drawGoldAllDepCoin(ctx, cx, cy, spinAngle, isEdgeLanded, faceLabel) {
+                ctx.save();
+                ctx.translate(cx, cy);
+
+                // Сяйво навколо золотої монети
+                const glow = ctx.createRadialGradient(0, 0, 6, 0, 0, 44);
+                glow.addColorStop(0, 'rgba(250, 204, 21, 0.55)');
+                glow.addColorStop(1, 'rgba(250, 204, 21, 0)');
+                ctx.fillStyle = glow;
+                ctx.beginPath();
+                ctx.arc(0, 0, 44, 0, Math.PI * 2);
+                ctx.fill();
+
+                if (isEdgeLanded) {
+                    // Монета стоїть на ребрі (5x)
+                    const edgeGrad = ctx.createLinearGradient(-6, -28, 6, 28);
+                    edgeGrad.addColorStop(0, '#fef9c3');
+                    edgeGrad.addColorStop(0.5, '#f59e0b');
+                    edgeGrad.addColorStop(1, '#78350f');
+                    ctx.fillStyle = edgeGrad;
+                    ctx.beginPath();
+                    ctx.roundRect(-6, -28, 12, 56, 5);
+                    ctx.fill();
+                    ctx.strokeStyle = '#fef08a';
+                    ctx.lineWidth = 1.6;
+                    ctx.stroke();
+
+                    ctx.strokeStyle = '#92400e';
+                    ctx.lineWidth = 1;
+                    for (let ry = -20; ry <= 20; ry += 5) {
+                        ctx.beginPath();
+                        ctx.moveTo(-4, ry);
+                        ctx.lineTo(4, ry);
+                        ctx.stroke();
+                    }
+                    ctx.restore();
+                    return;
+                }
+
+                const scaleX = Math.max(0.16, Math.abs(Math.cos(spinAngle)));
+                ctx.scale(scaleX, 1);
+
+                // Ребро монети для 3D-об'єму
+                ctx.fillStyle = '#b45309';
+                ctx.beginPath();
+                ctx.arc(3, 2, 27, 0, Math.PI * 2);
+                ctx.fill();
+
+                const coinGrad = ctx.createRadialGradient(-8, -8, 3, 0, 0, 28);
+                coinGrad.addColorStop(0, '#fef9c3');
+                coinGrad.addColorStop(0.5, '#facc15');
+                coinGrad.addColorStop(1, '#ca8a04');
+                ctx.fillStyle = coinGrad;
+                ctx.beginPath();
+                ctx.arc(0, 0, 27, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.strokeStyle = '#fef08a';
+                ctx.lineWidth = 2.2;
+                ctx.stroke();
+
+                ctx.strokeStyle = '#92400e';
+                ctx.lineWidth = 1.3;
+                ctx.setLineDash([3, 2]);
+                ctx.beginPath();
+                ctx.arc(0, 0, 21, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                ctx.fillStyle = '#78350f';
+                ctx.font = '900 11px Outfit, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('allDep', 0, -2);
+
+                if (faceLabel) {
+                    ctx.font = '900 7.5px Outfit, sans-serif';
+                    ctx.fillStyle = '#92400e';
+                    ctx.fillText(faceLabel, 0, 10);
+                }
+
+                ctx.restore();
+            }
+
+            function drawSquirrelDealer(ctx, cx, baseY, armRaise, ts) {
+                ctx.save();
+                ctx.translate(cx, baseY);
+
+                // Пишний хвіст позаду
+                ctx.fillStyle = '#ea580c';
+                ctx.beginPath();
+                ctx.moveTo(-26, -12);
+                ctx.bezierCurveTo(-84, -22, -88, -108, -42, -118);
+                ctx.bezierCurveTo(-18, -124, -14, -86, -32, -66);
+                ctx.bezierCurveTo(-48, -48, -32, -30, -22, -16);
+                ctx.closePath();
+                ctx.fill();
+                ctx.strokeStyle = '#fed7aa';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                // Діловий костюм (смокінг)
+                const suitGrad = ctx.createLinearGradient(-44, -84, 44, 0);
+                suitGrad.addColorStop(0, '#1e293b');
+                suitGrad.addColorStop(0.5, '#0f172a');
+                suitGrad.addColorStop(1, '#020617');
+                ctx.fillStyle = suitGrad;
+                ctx.beginPath();
+                ctx.moveTo(-46, 0);
+                ctx.quadraticCurveTo(-44, -76, -18, -84);
+                ctx.lineTo(18, -84);
+                ctx.quadraticCurveTo(44, -76, 46, 0);
+                ctx.closePath();
+                ctx.fill();
+                ctx.strokeStyle = '#475569';
+                ctx.lineWidth = 1.6;
+                ctx.stroke();
+
+                // Біла сорочка V-вирізом
+                ctx.fillStyle = '#f8fafc';
+                ctx.beginPath();
+                ctx.moveTo(-14, -84);
+                ctx.lineTo(0, -34);
+                ctx.lineTo(14, -84);
+                ctx.closePath();
+                ctx.fill();
+
+                // Золоті ґудзики
+                ctx.fillStyle = '#facc15';
+                ctx.beginPath();
+                ctx.arc(0, -24, 2.6, 0, Math.PI * 2);
+                ctx.arc(0, -12, 2.6, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Червоний метелик-бабочка
+                ctx.fillStyle = '#ef4444';
+                ctx.beginPath();
+                ctx.moveTo(0, -78);
+                ctx.lineTo(-11, -84);
+                ctx.lineTo(-11, -72);
+                ctx.closePath();
+                ctx.fill();
+                ctx.beginPath();
+                ctx.moveTo(0, -78);
+                ctx.lineTo(11, -84);
+                ctx.lineTo(11, -72);
+                ctx.closePath();
+                ctx.fill();
+                ctx.fillStyle = '#b91c1c';
+                ctx.beginPath();
+                ctx.arc(0, -78, 3.2, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Нагрудна хустинка
+                ctx.fillStyle = '#facc15';
+                ctx.beginPath();
+                ctx.moveTo(-28, -56);
+                ctx.lineTo(-22, -65);
+                ctx.lineTo(-16, -56);
+                ctx.closePath();
+                ctx.fill();
+
+                // Вушка білки
+                ctx.fillStyle = '#ea580c';
+                ctx.beginPath();
+                ctx.moveTo(-18, -132);
+                ctx.lineTo(-24, -156);
+                ctx.lineTo(-7, -138);
+                ctx.closePath();
+                ctx.fill();
+                ctx.beginPath();
+                ctx.moveTo(18, -132);
+                ctx.lineTo(24, -156);
+                ctx.lineTo(7, -138);
+                ctx.closePath();
+                ctx.fill();
+
+                // Голова білки
+                const headGrad = ctx.createRadialGradient(-8, -118, 6, 0, -112, 34);
+                headGrad.addColorStop(0, '#fdba74');
+                headGrad.addColorStop(0.6, '#f97316');
+                headGrad.addColorStop(1, '#c2410c');
+                ctx.fillStyle = headGrad;
+                ctx.beginPath();
+                ctx.ellipse(0, -112, 31, 27, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#fed7aa';
+                ctx.lineWidth = 1.6;
+                ctx.stroke();
+
+                // Світла мордочка та щічки
+                ctx.fillStyle = '#ffedd5';
+                ctx.beginPath();
+                ctx.ellipse(0, -104, 19, 13, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Виразні очі
+                ctx.fillStyle = '#0f172a';
+                ctx.beginPath();
+                ctx.arc(-11, -116, 4.5, 0, Math.PI * 2);
+                ctx.arc(11, -116, 4.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(-9.5, -117.5, 1.7, 0, Math.PI * 2);
+                ctx.arc(12.5, -117.5, 1.7, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Носик та посмішка
+                ctx.fillStyle = '#451a03';
+                ctx.beginPath();
+                ctx.ellipse(0, -108, 4, 2.8, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#7c2d12';
+                ctx.lineWidth = 1.8;
+                ctx.beginPath();
+                ctx.arc(0, -104, 7, 0.15 * Math.PI, 0.85 * Math.PI);
+                ctx.stroke();
+
+                // Ліва рука на столі із золотим перснем
+                ctx.fillStyle = '#0f172a';
+                ctx.beginPath();
+                ctx.roundRect(-52, -46, 24, 34, 10);
+                ctx.fill();
+                ctx.fillStyle = '#f97316';
+                ctx.beginPath();
+                ctx.arc(-38, -12, 9, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#facc15';
+                ctx.beginPath();
+                ctx.arc(-35, -12, 3, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Права рука в костюмі, що підкидає монету
+                const handY = -28 - armRaise * 26;
+                ctx.fillStyle = '#0f172a';
+                ctx.beginPath();
+                ctx.roundRect(28, -56 - armRaise * 14, 22, 34, 10);
+                ctx.fill();
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(30, handY + 5, 18, 4);
+                ctx.fillStyle = '#f97316';
+                ctx.beginPath();
+                ctx.arc(39, handY, 9.5, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.restore();
+            }
+
+            function renderCoinflipScene(ts) {
+                if (cfCanvas.width === 0) resizeCoinflipCanvas();
+                const w = cfCanvas.clientWidth || 340;
+                const h = 244;
+
+                cfCtx.clearRect(0, 0, w, h);
+
+                // Зоряне небо
+                cfStars.forEach(function(st) {
+                    const tw = 0.4 + 0.6 * Math.sin(ts * 0.004 + st.phase);
+                    cfCtx.globalAlpha = tw;
+                    cfCtx.fillStyle = st.color;
+                    cfCtx.beginPath();
+                    cfCtx.arc(st.x % w, st.y, st.r, 0, Math.PI * 2);
+                    cfCtx.fill();
+                });
+                cfCtx.globalAlpha = 1;
+
+                // Стіл круп'є знизу
+                const tableY = h - 32;
+                const tableGrad = cfCtx.createLinearGradient(0, tableY, 0, h);
+                tableGrad.addColorStop(0, '#5c3317');
+                tableGrad.addColorStop(1, '#291509');
+                cfCtx.fillStyle = tableGrad;
+                cfCtx.fillRect(0, tableY, w, 32);
+                cfCtx.fillStyle = '#facc15';
+                cfCtx.fillRect(0, tableY, w, 2);
+
+                const dealerX = w * 0.44;
+                let coinX = dealerX + 42;
+                let coinY = tableY - 46 + Math.sin(ts * 0.004) * 3;
+                let spinAngle = 0;
+                let armRaise = 0;
+                let isEdgeLanded = false;
+                let faceLabel = 'ОРЁЛ';
+
+                if (cfPhase === 'flipping') {
+                    const p = Math.min(1, (performance.now() - cfFlipStart) / 2300);
+                    const arc = Math.sin(p * Math.PI);
+                    armRaise = Math.sin(Math.min(1, p * 2.4) * Math.PI);
+                    coinX = dealerX + 42 + Math.sin(p * Math.PI) * 14;
+                    coinY = (tableY - 46) - arc * 112;
+                    spinAngle = p * Math.PI * 16;
+                } else if (cfPhase === 'result') {
+                    coinX = dealerX + 56;
+                    coinY = tableY - 28;
+                    isEdgeLanded = (cfResultSide === 'edge');
+                    faceLabel = cfResultSide === 'tails' ? 'РЕШКА' : 'ОРЁЛ';
+                }
+
+                drawSquirrelDealer(cfCtx, dealerX, tableY, armRaise, ts);
+                drawGoldAllDepCoin(cfCtx, coinX, coinY, spinAngle, isEdgeLanded, faceLabel);
+
+                requestAnimationFrame(renderCoinflipScene);
+            }
+
+            /* ================= КОСМО-БІЛОЧКА ================= */
             const sqCanvas = document.getElementById('squirrelRoadCanvas');
             const sqCtx = sqCanvas.getContext('2d');
 
@@ -2303,7 +3273,6 @@
                     gapMax: 3.30,
                     hitChance: 0.12
                 },
-                // Сделано немного проще по потоку, но с резкими быстрыми аппаратами
                 hard: {
                     multipliers: [1.45, 2.15, 3.25, 4.95, 7.60, 11.80, 18.50, 29.50, 48.00, 78.00],
                     baseSpeed: 185,
@@ -2315,7 +3284,6 @@
                     gapMax: 3.15,
                     hitChance: 0.15
                 },
-                // Сделано немного проще по потоку, но с резкими перехватчиками
                 impossible: {
                     multipliers: [1.85, 3.60, 7.20, 14.80, 31.00, 66.00, 145.00, 320.00, 720.00, 1600.00],
                     baseSpeed: 225,
@@ -2972,19 +3940,25 @@
 
             initCaseBanners();
             initSqSpaceStars();
+            initCfStars();
+            syncCfButtonAmounts();
             updateBalanceUI();
             updateHistoryUI();
             initStars();
             resizeCrashCanvas();
             resizeSquirrelRoadCanvas();
+            resizeCoinflipCanvas();
             window.addEventListener('resize', function() {
                 resizeCrashCanvas();
                 resizeSquirrelRoadCanvas();
+                resizeCoinflipCanvas();
             });
             requestAnimationFrame(renderCrashScene);
             requestAnimationFrame(renderSquirrelRoadScene);
+            requestAnimationFrame(renderCoinflipScene);
             runWaitingPhase();
             selectSqDifficulty('easy');
+            startCoinflipWaiting();
         })();
     </script>
 </body>
